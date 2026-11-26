@@ -116,6 +116,24 @@ const projectsData = {
     resultSummary:
       "Menghasilkan prototype Sistem Informasi Magang yang dikembangkan secara mandiri.",
 
+    images: [
+      {
+        src: "assets/images/projects/magang/beranda.png",
+        alt: "Gambaran umum proyek klasifikasi engagement level",
+      },
+      {
+        src: "assets/images/projects/magang/dashboard.png",
+        alt: "Gambaran umum proyek klasifikasi engagement level",
+      },
+      {
+        src: "assets/images/projects/magang/form.png",
+        alt: "Gambaran umum proyek klasifikasi engagement level",
+      },
+      {
+        src: "assets/images/projects/magang/login.png",
+        alt: "Gambaran umum proyek klasifikasi engagement level",
+      },
+    ],
     tech: [
       { name: "PHP", icon: "devicon-php-plain colored" },
       { name: "Laravel", icon: "devicon-laravel-original colored" },
