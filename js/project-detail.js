@@ -24,6 +24,14 @@ const projectsData = {
     ],
     resultSummary:
       "Algoritma CatBoost memberikan performa terbaik pada dataset pengujian dan mampu membedakan ketiga kelas keterlibatan secara presisi.",
+
+    images: [
+      {
+        src: "assets/images/projects/engagement/overview.png",
+        alt: "Gambaran umum proyek klasifikasi engagement level",
+        caption: "Gambaran umum penelitian klasifikasi Engagement Level.",
+      },
+    ],
     tech: [
       { name: "Python", icon: "devicon-python-plain colored" },
       { name: "Pandas", icon: "devicon-pandas-plain colored" },
@@ -32,8 +40,10 @@ const projectsData = {
       { name: "XGBoost", icon: "fa-solid fa-bolt text-primary" },
       { name: "CatBoost", icon: "fa-solid fa-layer-group text-warning" },
     ],
-    github: "https://github.com/",
+    github:
+      "https://github.com/yoggalih/Klasifikasi-Engagement-Level-Fisiologis-dan-Lingkungan-menggunakan-XGBoost-dan-CatBoost",
   },
+
   tbc: {
     category: "PENGEMBANGAN APLIKASI",
     title: "Sistem Monitoring TBC",
@@ -102,6 +112,143 @@ const projectsData = {
   },
 };
 
+function renderProjectImages(images) {
+  if (!images || images.length === 0) return "";
+
+  const multiple = images.length > 1;
+
+  return `
+    <section class="simple-section project-documentation">
+      <h5>
+        <i class="fa-solid fa-images text-primary"></i>
+        Dokumentasi Proyek
+      </h5>
+
+      <div class="project-carousel" id="projectCarousel">
+
+        <div class="project-carousel-track">
+          ${images
+            .map(
+              (image, index) => `
+            <div class="project-slide ${index === 0 ? "active" : ""}">
+              <div class="project-image-frame">
+                <img
+                  src="${image.src}"
+                  alt="${image.alt}"
+                  loading="${index === 0 ? "eager" : "lazy"}"
+                >
+              </div>
+
+              <div class="project-image-caption">
+                <p>${image.caption}</p>
+                ${
+                  multiple
+                    ? `
+                  <span>${index + 1} / ${images.length}</span>
+                `
+                    : ""
+                }
+              </div>
+            </div>
+          `,
+            )
+            .join("")}
+        </div>
+
+        ${
+          multiple
+            ? `
+          <button class="project-carousel-btn prev" aria-label="Gambar sebelumnya">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+
+          <button class="project-carousel-btn next" aria-label="Gambar berikutnya">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+
+          <div class="project-carousel-dots">
+            ${images
+              .map(
+                (_, index) => `
+              <button
+                class="project-dot ${index === 0 ? "active" : ""}"
+                data-index="${index}"
+                aria-label="Lihat gambar ${index + 1}"
+              ></button>
+            `,
+              )
+              .join("")}
+          </div>
+        `
+            : ""
+        }
+
+      </div>
+    </section>
+  `;
+}
+
+function initProjectCarousel() {
+  const carousel = document.getElementById("projectCarousel");
+  if (!carousel) return;
+
+  const slides = carousel.querySelectorAll(".project-slide");
+  const dots = carousel.querySelectorAll(".project-dot");
+
+  if (slides.length <= 1) return;
+
+  let currentIndex = 0;
+  let autoplay;
+
+  function showSlide(index) {
+    currentIndex = (index + slides.length) % slides.length;
+
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("active", i === currentIndex);
+    });
+
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("active", i === currentIndex);
+    });
+  }
+
+  function stopAutoplay() {
+    clearInterval(autoplay);
+  }
+
+  function startAutoplay() {
+    stopAutoplay();
+
+    autoplay = setInterval(() => {
+      showSlide(currentIndex + 1);
+    }, 5000);
+  }
+
+  carousel.querySelector(".next").addEventListener("click", () => {
+    showSlide(currentIndex + 1);
+    startAutoplay();
+  });
+
+  carousel.querySelector(".prev").addEventListener("click", () => {
+    showSlide(currentIndex - 1);
+    startAutoplay();
+  });
+
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      showSlide(Number(dot.dataset.index));
+      startAutoplay();
+    });
+  });
+
+  carousel.addEventListener("mouseenter", stopAutoplay);
+  carousel.addEventListener("mouseleave", startAutoplay);
+  carousel.addEventListener("focusin", stopAutoplay);
+  carousel.addEventListener("focusout", startAutoplay);
+
+  startAutoplay();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const params = new URLSearchParams(window.location.search);
   const projectId = params.get("id") || "engagement";
@@ -161,6 +308,9 @@ document.addEventListener("DOMContentLoaded", () => {
           ${data.jobdesk.map((item) => `<li>${item}</li>`).join("")}
         </ul>
       </div>
+
+<!-- Dokumentasi Proyek -->
+${renderProjectImages(data.images)}
 
       <!-- Hasil & Metrik -->
       <div class="simple-section">
