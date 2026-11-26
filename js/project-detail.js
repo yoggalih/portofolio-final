@@ -64,6 +64,24 @@ const projectsData = {
     ],
     results: [],
     resultSummary: "Berkontribusi pada lima modul utama backend sistem.",
+    images: [
+      {
+        src: "assets/images/projects/tbc/tbc.png",
+        alt: "Gambaran umum proyek klasifikasi engagement level",
+      },
+      {
+        src: "assets/images/projects/tbc/login.png",
+        alt: "Gambaran umum proyek klasifikasi engagement level",
+      },
+      {
+        src: "assets/images/projects/tbc/tentang.png",
+        alt: "Gambaran umum proyek klasifikasi engagement level",
+      },
+      {
+        src: "assets/images/projects/tbc/kegiatan.png",
+        alt: "Gambaran umum proyek klasifikasi engagement level",
+      },
+    ],
     tech: [
       { name: "PHP", icon: "devicon-php-plain colored" },
       { name: "Laravel", icon: "devicon-laravel-original colored" },
@@ -119,72 +137,68 @@ function renderProjectImages(images) {
 
   return `
     <section class="simple-section project-documentation">
-      <h5>
-        <i class="fa-solid fa-images text-primary"></i>
-        Dokumentasi Proyek
-      </h5>
 
-      <div class="project-carousel" id="projectCarousel">
+  <!-- Judul di awal section -->
+  <h5 class="project-documentation-title">
+    <i class="fa-solid fa-images text-primary"></i>
+    Dokumentasi Proyek
+  </h5>
 
-        <div class="project-carousel-track">
+  <!-- Flex hanya untuk carousel -->
+  <div class="project-carousel" id="projectCarousel">
+    <div class="project-carousel-track">
+      ${images
+        .map(
+          (image, index) => `
+          <div class="project-slide ${index === 0 ? "active" : ""}">
+            <div class="project-image-frame">
+              <img
+                src="${image.src}"
+                alt="${image.alt}"
+                loading="${index === 0 ? "eager" : "lazy"}"
+              >
+            </div>
+
+            <div class="project-image-caption">
+              <p>${image.caption}</p>
+              ${multiple ? `<span>${index + 1} / ${images.length}</span>` : ""}
+            </div>
+          </div>
+        `,
+        )
+        .join("")}
+    </div>
+
+    ${
+      multiple
+        ? `
+        <button class="project-carousel-btn prev" aria-label="Gambar sebelumnya">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <button class="project-carousel-btn next" aria-label="Gambar berikutnya">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <div class="project-carousel-dots">
           ${images
             .map(
-              (image, index) => `
-            <div class="project-slide ${index === 0 ? "active" : ""}">
-              <div class="project-image-frame">
-                <img
-                  src="${image.src}"
-                  alt="${image.alt}"
-                  loading="${index === 0 ? "eager" : "lazy"}"
-                >
-              </div>
-
-              <div class="project-image-caption">
-                <p>${image.caption}</p>
-                ${
-                  multiple
-                    ? `
-                  <span>${index + 1} / ${images.length}</span>
-                `
-                    : ""
-                }
-              </div>
-            </div>
-          `,
-            )
-            .join("")}
-        </div>
-
-        ${
-          multiple
-            ? `
-          <button class="project-carousel-btn prev" aria-label="Gambar sebelumnya">
-            <i class="fa-solid fa-chevron-left"></i>
-          </button>
-
-          <button class="project-carousel-btn next" aria-label="Gambar berikutnya">
-            <i class="fa-solid fa-chevron-right"></i>
-          </button>
-
-          <div class="project-carousel-dots">
-            ${images
-              .map(
-                (_, index) => `
+              (_, index) => `
               <button
                 class="project-dot ${index === 0 ? "active" : ""}"
                 data-index="${index}"
                 aria-label="Lihat gambar ${index + 1}"
               ></button>
             `,
-              )
-              .join("")}
-          </div>
+            )
+            .join("")}
+        </div>
         `
-            : ""
-        }
+        : ""
+    }
 
-      </div>
-    </section>
+  </div>
+</section>
   `;
 }
 
@@ -344,4 +358,5 @@ ${renderProjectImages(data.images)}
 
     </div>
   `;
+  initProjectCarousel();
 });

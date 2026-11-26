@@ -1997,19 +1997,49 @@ section {
   margin-top: 32px;
 }
 
-/* PROJECT DOCUMENTATION CAROUSEL */
-.project-documentation h5 {
-  margin-bottom: 22px;
+/* =========================================
+   PROJECT DOCUMENTATION
+========================================= */
+
+.project-documentation {
+  display: block;
+  width: 100%;
 }
 
+/* JUDUL DOKUMENTASI */
+.project-documentation-title {
+  display: block;
+  width: 100%;
+  margin: 0 0 22px;
+  text-align: left;
+  font-size: 18px;
+  font-weight: 600;
+  color: #222;
+}
+
+.project-documentation-title i {
+  margin-right: 8px;
+}
+
+/* =========================================
+   CAROUSEL
+========================================= */
+
 .project-carousel {
+  display: block;
   position: relative;
   width: 100%;
   overflow: hidden;
 }
 
+.project-carousel-track {
+  display: flex;
+  width: 100%;
+}
+
 .project-slide {
   display: none;
+  flex: 0 0 100%;
   width: 100%;
 }
 
@@ -2017,7 +2047,12 @@ section {
   display: block;
 }
 
+/* =========================================
+   IMAGE
+========================================= */
+
 .project-image-frame {
+  display: block;
   width: 100%;
   height: clamp(280px, 50vw, 560px);
   overflow: hidden;
@@ -2032,12 +2067,17 @@ section {
   object-fit: contain;
 }
 
+/* =========================================
+   CAPTION
+========================================= */
+
 .project-image-caption {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 15px;
-  padding: 16px 4px;
+  width: 100%;
+  padding: 14px 4px;
 }
 
 .project-image-caption p {
@@ -2053,13 +2093,21 @@ section {
   font-size: 13px;
 }
 
+/* =========================================
+   NAVIGATION BUTTON
+========================================= */
+
 .project-carousel-btn {
   position: absolute;
   top: 42%;
   transform: translateY(-50%);
   z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   width: 42px;
   height: 42px;
+  padding: 0;
   border: none;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.9);
@@ -2082,9 +2130,14 @@ section {
   right: 15px;
 }
 
+/* =========================================
+   CAROUSEL DOTS
+========================================= */
+
 .project-carousel-dots {
   display: flex;
   justify-content: center;
+  align-items: center;
   gap: 8px;
   margin-top: 5px;
 }
@@ -2106,9 +2159,18 @@ section {
   background: #2563eb;
 }
 
-@media (max-width: 768px) {
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 576px) {
+  .project-documentation-title {
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+
   .project-image-frame {
-    height: 280px;
+    height: clamp(220px, 65vw, 380px);
   }
 
   .project-carousel-btn {
@@ -2122,5 +2184,13 @@ section {
 
   .project-carousel-btn.next {
     right: 10px;
+  }
+
+  .project-image-caption {
+    gap: 8px;
+  }
+
+  .project-image-caption p {
+    font-size: 13px;
   }
 }
