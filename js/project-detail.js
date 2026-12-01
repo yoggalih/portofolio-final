@@ -89,6 +89,65 @@ const projectsData = {
     github: "https://github.com/syahhrul/Konseling-tbc",
   },
 
+  bangkit: {
+    category: "BANGKIT ACADEMY · CLOUD COMPUTING",
+    title: "GlowGenius – Sistem Rekomendasi Skincare",
+    subtitle:
+      "Pengembangan aplikasi web rekomendasi produk skincare berdasarkan jenis produk, tipe kulit, dan permasalahan kulit.",
+    year: "2024",
+    role: "Web Developer",
+    organization: "Bangkit Academy",
+
+    problem:
+      "Pengguna membutuhkan bantuan untuk menemukan produk skincare yang sesuai dengan jenis produk, tipe kulit, dan permasalahan kulit yang dialami.",
+
+    solution:
+      "Mengembangkan aplikasi web GlowGenius yang menyediakan rekomendasi produk skincare berdasarkan pencocokan kriteria pengguna dengan data produk yang tersedia.",
+
+    jobdesk: [
+      "Mengembangkan aplikasi web menggunakan Laravel.",
+      "Mengimplementasikan fitur rekomendasi berdasarkan jenis produk dan tipe kulit.",
+      "Mengintegrasikan data produk skincare ke dalam database MySQL.",
+      "Mengembangkan fitur autentikasi pengguna, meliputi registrasi, login, dan logout.",
+      "Membangun antarmuka untuk pemilihan kriteria dan menampilkan hasil rekomendasi produk.",
+    ],
+
+    results: [],
+
+    resultSummary:
+      "Menghasilkan aplikasi web GlowGenius yang menyediakan rekomendasi produk skincare berdasarkan kriteria dan data produk yang tersedia.",
+
+    images: [
+      {
+        src: "assets/images/projects/bangkit/beranda.png",
+        alt: "Halaman beranda aplikasi GlowGenius",
+      },
+      {
+        src: "assets/images/projects/bangkit/rekomendasi.png",
+        alt: "Halaman pemilihan kriteria rekomendasi skincare",
+      },
+      {
+        src: "assets/images/projects/bangkit/hasil.png",
+        alt: "Halaman hasil rekomendasi produk skincare",
+      },
+      {
+        src: "assets/images/projects/bangkit/login.png",
+        alt: "Halaman login aplikasi GlowGenius",
+      },
+    ],
+
+    tech: [
+      { name: "PHP", icon: "devicon-php-plain colored" },
+      { name: "Laravel", icon: "devicon-laravel-original colored" },
+      { name: "JavaScript", icon: "devicon-javascript-plain colored" },
+      { name: "Tailwind CSS", icon: "devicon-tailwindcss-original colored" },
+      { name: "MySQL", icon: "devicon-mysql-plain colored" },
+      { name: "Vite", icon: "devicon-vitejs-plain colored" },
+    ],
+
+    github: "https://github.com/yoggalih/SistemRekomendasiSkincare",
+  },
+  
   magang: {
     category: "PENGEMBANGAN APLIKASI",
     title: "Sistem Informasi Magang",
